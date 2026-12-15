@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <record id="view_cours_list" model="ir.ui.view">
+  <field name="name">cours.list</field><field name="model">ensiasd.cours</field>
+  <field name="arch" type="xml"><list><field name="name"/><field name="module_id"/><field name="prof_id"/><field name="publie"/></list></field>
+ </record>
+ <record id="view_cours_form" model="ir.ui.view">
+  <field name="name">cours.form</field><field name="model">ensiasd.cours</field>
+  <field name="arch" type="xml">
+   <form>
+    <header>
+     <button name="action_resumer" type="object" string="Générer le résumé" class="btn-primary"
+             groups="ensiasd_erp.group_admin,ensiasd_erp.group_prof"/>
+    </header>
+    <sheet>
+     <group>
+      <field name="name"/><field name="module_id"/><field name="prof_id"/>
+      <field name="support" filename="nom_fichier"/><field name="nom_fichier" invisible="1"/>
+      <field name="publie"/><field name="modele_ia"/><field name="duree"/>
+     </group>
+     <separator string="Résumé"/>
+     <field name="resume"/>
+    </sheet>
+   </form>
+  </field>
+ </record>
+ <record id="action_cours" model="ir.actions.act_window">
+  <field name="name">Cours et résumés</field><field name="res_model">ensiasd.cours</field><field name="view_mode">list,form</field>
+ </record>
+ <menuitem id="menu_cours" name="Cours et résumés" parent="menu_root" action="action_cours" sequence="70"/>
+</odoo>

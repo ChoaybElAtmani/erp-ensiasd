@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+ <record id="rule_etu_prof" model="ir.rule">
+  <field name="name">etu_prof</field>
+  <field name="model_id" ref="model_ensiasd_etudiant"/>
+  <field name="domain_force">[('filiere_id.module_ids.prof_ids.user_id', '=', user.id)]</field>
+  <field name="groups" eval="[(4, ref('group_prof'))]"/>
+ </record>
+ <record id="rule_etu_self" model="ir.rule">
+  <field name="name">etu_self</field>
+  <field name="model_id" ref="model_ensiasd_etudiant"/>
+  <field name="domain_force">[('user_id', '=', user.id)]</field>
+  <field name="groups" eval="[(4, ref('group_etudiant'))]"/>
+ </record>
+ <record id="rule_note_prof" model="ir.rule">
+  <field name="name">note_prof</field>
+  <field name="model_id" ref="model_ensiasd_note"/>
+  <field name="domain_force">[('module_id.prof_ids.user_id', '=', user.id)]</field>
+  <field name="groups" eval="[(4, ref('group_prof'))]"/>
+ </record>
+ <record id="rule_note_self" model="ir.rule">
+  <field name="name">note_self</field>
+  <field name="model_id" ref="model_ensiasd_note"/>
+  <field name="domain_force">[('etudiant_id.user_id', '=', user.id), ('publiee', '=', True)]</field>
+  <field name="groups" eval="[(4, ref('group_etudiant'))]"/>
+ </record>
+ <record id="rule_seance_self" model="ir.rule">
+  <field name="name">seance_self</field>
+  <field name="model_id" ref="model_ensiasd_seance"/>
+  <field name="domain_force">[('filiere_id', 'in', user.env['ensiasd.etudiant'].search([('user_id', '=', user.id)]).filiere_id.ids)]</field>
+  <field name="groups" eval="[(4, ref('group_etudiant'))]"/>
+ </record>
+ <record id="rule_evaluation_self" model="ir.rule">
+  <field name="name">evaluation_self</field>
+  <field name="model_id" ref="model_ensiasd_evaluation"/>
+  <field name="domain_force">[('filiere_id', 'in', user.env['ensiasd.etudiant'].search([('user_id', '=', user.id)]).filiere_id.ids)]</field>
+  <field name="groups" eval="[(4, ref('group_etudiant'))]"/>
+ </record>
+ <record id="rule_cours_prof" model="ir.rule">
+  <field name="name">cours_prof</field>
+  <field name="model_id" ref="model_ensiasd_cours"/>
+  <field name="domain_force">[('prof_id.user_id', '=', user.id)]</field>
+  <field name="groups" eval="[(4, ref('group_prof'))]"/>
+ </record>
+ <record id="rule_cours_etu" model="ir.rule">
+  <field name="name">cours_etu</field>
+  <field name="model_id" ref="model_ensiasd_cours"/>
+  <field name="domain_force">[('publie', '=', True), ('module_id.filiere_ids', 'in', user.env['ensiasd.etudiant'].search([('user_id', '=', user.id)]).filiere_id.ids)]</field>
+  <field name="groups" eval="[(4, ref('group_etudiant'))]"/>
+ </record>
+</odoo>
